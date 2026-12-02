@@ -17,11 +17,14 @@
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "gh-pages": "^6.1.1",
     "react-scripts": "5.0.1"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
     "test": "react-scripts test",
     "test:logic": "react-scripts test --watchAll=false tests/hoare/prover tests/hoare/grammar tests/hoare/rules tests/hoare/examples tests/hoare/latex tests/hoare/words tests/hoare/loops tests/hoare/playground tests/hoare/inputErrors tests/deduction/grammar tests/sequent/grammar tests/sequent/rules tests/sequent/search tests/sequent/playgroundTree tests/sequent/latex tests/natural/rules tests/natural/playgroundTree tests/natural/search tests/natural/latex",
     "test:screens": "react-scripts test --watchAll=false tests/natural/NaturalScreen tests/natural/NaturalShow tests/natural/Export tests/deduction/SharedScreen tests/screens tests/HelpWindow tests/calculi tests/hoare/Invariant tests/shared/ProofTree tests/hoare/ProofPanel tests/hoare/HoarePlayground tests/sequent/SequentPanel tests/sequent/PlaygroundScreen tests/sequent/Export tests/shared/exportImage tests/shared/Zoom",
