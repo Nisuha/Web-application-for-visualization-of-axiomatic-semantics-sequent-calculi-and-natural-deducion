@@ -1,0 +1,49 @@
+{
+  "name": "bp-app",
+  "version": "0.1.0",
+  "private": true,
+  "homepage": ".",
+  "dependencies": {
+    "@fontsource/inter": "^5.0.18",
+    "@monaco-editor/react": "^4.6.0",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "antlr4": "4.13.1-patch-1",
+    "html2canvas": "^1.4.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "web-vitals": "^2.1.4"
+  },
+  "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "react-scripts": "5.0.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "test:logic": "react-scripts test --watchAll=false tests/hoare/prover tests/hoare/grammar tests/hoare/rules tests/hoare/examples tests/hoare/latex tests/hoare/words tests/hoare/loops tests/hoare/playground tests/hoare/inputErrors tests/deduction/grammar tests/sequent/grammar tests/sequent/rules tests/sequent/search tests/sequent/playgroundTree tests/sequent/latex tests/natural/rules tests/natural/playgroundTree tests/natural/search tests/natural/latex",
+    "test:screens": "react-scripts test --watchAll=false tests/natural/NaturalScreen tests/natural/NaturalShow tests/natural/Export tests/deduction/SharedScreen tests/screens tests/HelpWindow tests/calculi tests/hoare/Invariant tests/shared/ProofTree tests/hoare/ProofPanel tests/hoare/HoarePlayground tests/sequent/SequentPanel tests/sequent/PlaygroundScreen tests/sequent/Export tests/shared/exportImage tests/shared/Zoom",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "Chrome 118",
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

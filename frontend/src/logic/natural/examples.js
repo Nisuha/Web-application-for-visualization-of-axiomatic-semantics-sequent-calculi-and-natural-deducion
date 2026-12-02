@@ -1,0 +1,16 @@
+export const EXAMPLES = [
+    "(∀x) P(x) ⇒ P(t)",
+    "P(t) ⇒ (∃y) P(y)",
+    "(∀x) P(x) ⇒ (∃y) (P(y))",
+    "¬(∀x) P(x) ⇒ (∃x) (¬P(x))",
+    "¬(∃x) P(x) ⇒ (∀x) ¬(P(x))",
+    "(∀x) R(x) ⇒ (∀x)P(x) ⇒ (∀y)(R(y) ∧ P(y))",
+    "(∃x)(∀y) R(x,y) ⇒ (∀y)(∃x) R(x,y)",
+    "(∀x)(P(x) ⇒ Q(x)) ⇒ (∀x)P(x) ⇒ (∀x)Q(x)",
+    "p, p ⇒ q ⊢ q",
+    "p ∧ q ⊢ q ∧ p",
+    "p ∨ q ⊢ q ∨ p",
+    "p ⇒ q, ¬q ⊢ ¬p",
+    "⊢ ¬¬p ⇒ p",
+    "(∃x) P(x), (∀x)(P(x) ⇒ Q(x)) ⊢ (∃x) Q(x)",
+];

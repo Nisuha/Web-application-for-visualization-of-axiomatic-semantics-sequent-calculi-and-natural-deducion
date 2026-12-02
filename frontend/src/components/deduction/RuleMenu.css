@@ -1,0 +1,143 @@
+.deduction-menu {
+  position: fixed;
+  z-index: 50;
+  width: 27rem;
+  padding: 0.6rem 0.8rem;
+  background: #ffffff;
+  border: 1px solid #c8c8c8;
+  border-radius: 10px;
+  box-shadow: 0rem 0.25rem 0.5rem #00000066;
+  font-family: "Inter", Helvetica;
+  text-align: left;
+}
+
+.deduction-menu-section+.deduction-menu-section {
+  margin-top: 0.5rem;
+}
+
+.deduction-menu-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.deduction-menu-side+.deduction-menu-side {
+  margin-top: 0.35rem;
+}
+
+.deduction-menu-subtitle {
+  margin: 0 0 0.2rem 0;
+  font-size: 13px;
+  color: #7a7a7a;
+}
+
+.deduction-menu-structural .deduction-menu-side {
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+  align-items: center;
+}
+
+.deduction-menu-structural .deduction-menu-subtitle {
+  margin: 0;
+}
+
+.deduction-menu-structural .deduction-menu-rules {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.deduction-menu-rules {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
+}
+
+.deduction-menu-rule,
+.deduction-menu-term {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding: 0 0.6rem;
+  border: none;
+  border-radius: 1000px;
+  background: #f2f2f2;
+  font-family: "ProofMain", "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.deduction-menu-rule[data-rule="hypothesis"] {
+  grid-column: span 3;
+  justify-self: start;
+  padding: 0 0.9rem;
+  font-family: "Inter", Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+.deduction-menu-rule:hover,
+.deduction-menu-rule:focus-visible,
+.deduction-menu-term:hover,
+.deduction-menu-term:focus-visible {
+  background: #50ada6;
+  color: white;
+  outline: none;
+}
+
+.deduction-menu-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.deduction-menu-input {
+  flex: 1;
+  min-width: 0;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid #c8c8c8;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.deduction-menu-line .button-default {
+  height: 2.2rem;
+  margin: 0;
+}
+
+.deduction-menu-link {
+  margin-top: 0.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #50ada6;
+  font-family: "Inter", Helvetica;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.deduction-menu-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+}
+
+.deduction-menu-term {
+  padding: 0 0.8rem;
+}
+
+.deduction-menu-none {
+  font-size: 14px;
+}
+
+.deduction-menu-refused {
+  margin: 0.5rem 0 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: red;
+}

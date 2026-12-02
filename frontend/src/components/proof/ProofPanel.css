@@ -1,0 +1,106 @@
+.proof-controls {
+  margin-left: 2%;
+  align-self: stretch;
+}
+
+.proof-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.proof-toolbar .showTree {
+  margin-bottom: 0;
+}
+
+.proof-toolbar>.save-menu {
+  margin-left: auto;
+}
+
+.proof-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  min-height: 2.25rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #e3e8e8;
+}
+
+.proof-steps {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  height: 2.25rem;
+  border: 1px solid #c9d1d1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.proof-steps .button-default {
+  height: 100%;
+  padding: 0 0.85rem;
+  border: none;
+  border-right: 1px solid #dfe4e4;
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.proof-steps .button-default:last-child {
+  border-right: none;
+}
+
+.proof-actions>.button-default {
+  height: 2.25rem;
+  padding: 0 0.85rem;
+  font-size: 14px;
+}
+
+.proof-actions .playground-assisted {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  font-size: 15px;
+}
+
+.proof-actions>.proof-messages {
+  flex: 1 1 16rem;
+  min-height: 0;
+}
+
+.proof-messages .proof-message {
+  margin: 0;
+}
+
+.proof-actions>.playground-export {
+  margin: 0 0 0 auto;
+}
+
+.proof-message {
+  font-weight: 600;
+  padding-left: 0.5%;
+  margin-bottom: 0%;
+}
+
+.proof-solved {
+  color: #50ada6;
+}
+
+.proof-note {
+  display: flex;
+  align-items: flex-start;
+  font: 17px "Inter", Helvetica;
+  font-weight: 600;
+  color: #50ada6;
+}
+
+.pt-line-open {
+  border-top-style: dashed;
+  border-top-color: #7a7a7a;
+}
+
+.pt-label.pt-mark {
+  color: #7a7a7a;
+}

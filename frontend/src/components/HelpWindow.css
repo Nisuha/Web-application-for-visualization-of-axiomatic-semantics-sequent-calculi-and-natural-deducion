@@ -1,0 +1,168 @@
+.help-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 38, 38, 0.35);
+}
+
+.help-window {
+  display: flex;
+  flex-direction: column;
+  width: min(900px, 92vw);
+  height: min(660px, 88vh);
+  background: #ffffff;
+  border: 1px solid #dfe4e4;
+  border-radius: 12px;
+  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  font-family: "Inter", Helvetica, sans-serif;
+  color: #1d2626;
+  text-align: left;
+}
+
+.help-head {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem 0.75rem 1.25rem;
+  border-bottom: 1px solid #edf0f0;
+}
+
+.help-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.help-close {
+  margin-left: auto;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #1d2626;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.help-close:hover,
+.help-close:focus-visible {
+  background: #f5f7f7;
+}
+
+.help-body {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  min-height: 0;
+  flex: 1;
+}
+
+.help-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.75rem 0.5rem;
+  border-right: 1px solid #edf0f0;
+  overflow-y: auto;
+}
+
+.help-nav-item {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #3d4848;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.help-nav-item:hover {
+  background: #f5f7f7;
+}
+
+.help-nav-item-chosen,
+.help-nav-item-chosen:hover {
+  background: #e6f2f1;
+  color: #2f7f79;
+  font-weight: 600;
+}
+
+.help-content {
+  padding: 1rem 1.5rem 1.5rem;
+  overflow-y: auto;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.help-topic-title {
+  margin: 0 0 0.5rem;
+  font-size: 19px;
+  font-weight: 700;
+  color: #2f7f79;
+}
+
+.help-intro,
+.help-section {
+  margin-bottom: 1rem;
+}
+
+.help-card {
+  padding: 0.75rem 1rem 0.6rem;
+  background: #f6faf9;
+  border: 1px solid #e1ecea;
+  border-left: 3px solid #2f7f79;
+  border-radius: 8px;
+}
+
+.help-heading {
+  margin: 0 0 0.35rem;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2f7f79;
+}
+
+.help-subheading {
+  margin: 0.8rem 0 0.25rem;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.help-card .help-code {
+  background: #e9f1ef;
+}
+
+.help-paragraph {
+  margin: 0.4rem 0;
+}
+
+.help-list,
+.help-steps {
+  margin: 0.4rem 0;
+  padding-left: 1.3rem;
+}
+
+.help-list li,
+.help-steps li {
+  margin: 0.2rem 0;
+}
+
+.help-code {
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  background: #f5f7f7;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+
+.help-syntax,
+.help-rules {
+  max-width: 30rem;
+  margin: 0.5rem 0 0.25rem;
+}

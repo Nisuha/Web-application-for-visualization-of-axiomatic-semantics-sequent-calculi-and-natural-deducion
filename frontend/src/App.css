@@ -1,0 +1,406 @@
+.App {
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+  margin-left: 2%;
+  margin-right: 2%;
+}
+
+.frame-6 {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0%;
+  margin-left: 2%;
+  align-items: center;
+  flex-direction: row;
+  gap: 0.75rem;
+}
+
+.frame-7 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  flex-direction: row;
+  align-items: flex-start;
+  margin-left: 2%;
+}
+
+.editor-column {
+  flex: 999 1 30rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.editor-box {
+  border: 1px solid #dfe4e4;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.wrong-input {
+  display: flex;
+  align-items: flex-start;
+  font: 17px bold;
+  font-family: "Inter", Helvetica;
+  color: red;
+}
+
+.button-default {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1rem;
+  background-color: #ffffff;
+  color: #1d2626;
+  border: 1px solid #c9d1d1;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Inter", Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.button-default:hover {
+  background-color: #f5f7f7;
+}
+
+.button-default:focus-visible,
+.showTree-Buttons:focus-visible,
+.calculus-tab:focus-visible,
+.language-option:focus-visible {
+  outline: 2px solid #2f7f79;
+  outline-offset: 2px;
+}
+
+.button-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+
+.orange,
+.primary,
+.invariant {
+  background-color: #2f7f79;
+  border-color: #2f7f79;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.orange:hover,
+.primary:hover,
+.invariant:hover {
+  background-color: #225f5a;
+}
+
+.rules-wrapper {
+  display: flex;
+  flex-direction: row;
+  border-radius: 1000px;
+  height: 2.6rem;
+  background: #f2f2f2;
+  width: 37rem;
+  margin-bottom: 1%;
+
+}
+
+.button-rule {
+  display: flex;
+  align-items: center;
+  border-radius: 100px;
+  width: 4rem;
+  justify-content: center;
+  background-color: transparent;
+  cursor: pointer;
+  font-family: "Inter", Helvetica;
+  font-size: 16px;
+  white-space: nowrap;
+  border: none;
+}
+
+.button-rule:hover {
+  background-color: #50ada6;
+  color: #ffffff;
+}
+
+.button-rule-clicked {
+  background-color: #50ada6;
+  color: #ffffff;
+}
+
+.button-conseq {
+  display: flex;
+  align-items: center;
+  border-radius: 100px;
+  width: 7rem;
+  justify-content: center;
+  background-color: transparent;
+  cursor: pointer;
+  font-family: "Inter", Helvetica;
+  font-size: 16px;
+  white-space: nowrap;
+  border: none;
+}
+
+.button-conseq:hover {
+  background-color: #50ada6;
+  color: #ffffff;
+}
+
+.button-conseq-clicked {
+  background-color: #50ada6;
+  color: #ffffff;
+}
+
+.submit {
+  background-color: #2f7f79;
+  color: #ffffff;
+}
+
+.group-win {
+  display: flex;
+  height: 26rem;
+  flex-direction: row;
+  outline: none;
+
+}
+
+
+
+.upper-options {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+}
+
+
+.showTree {
+  display: inline-flex;
+  flex-direction: row;
+  align-self: flex-start;
+  height: 2.75rem;
+  margin-bottom: 1.5%;
+  background: #ffffff;
+  border: 1px solid #c9d1d1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.showTree-Buttons {
+  height: 100%;
+  margin: 0;
+  padding: 0 1rem;
+  border: none;
+  border-right: 1px solid #dfe4e4;
+  background: transparent;
+  cursor: pointer;
+  font-family: "Inter", Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #5b6666;
+  white-space: nowrap;
+}
+
+.showTree-Buttons:last-child {
+  border-right: none;
+}
+
+.showTree-Buttons:hover {
+  color: #1d2626;
+}
+
+.showTree-Buttons-clicked,
+.showTree-Buttons-clicked:hover {
+  background: #2f7f79;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.steping {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.custom-select {
+  cursor: pointer;
+  font-family: "Inter", Helvetica, sans-serif;
+}
+
+select {
+  height: 2.75rem;
+  padding: 0 2.25rem 0 1rem;
+  font-family: "Inter", Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1d2626;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231d2626' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  border: 1px solid #c9d1d1;
+  border-radius: 8px;
+  appearance: none;
+  cursor: pointer;
+}
+
+select:hover {
+  background-color: #f5f7f7;
+}
+
+
+
+
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 4rem;
+  margin: 0 -2vw;
+  padding: 0 2rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #dfe4e4;
+  font-family: "Inter", Helvetica, sans-serif;
+}
+
+.app-title {
+  padding-right: 1.5rem;
+  border-right: 1px solid #dfe4e4;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 2rem;
+  letter-spacing: -0.01em;
+  color: #1d2626;
+}
+
+.calculus-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  flex: 1 1 auto;
+}
+
+.calculus-tab {
+  padding: 1.3rem 1rem 1.15rem;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: #5b6666;
+  cursor: pointer;
+}
+
+.calculus-tab:hover {
+  color: #1d2626;
+}
+
+.calculus-tab-active,
+.calculus-tab-active:hover {
+  color: #2f7f79;
+  font-weight: 600;
+  border-bottom-color: #2f7f79;
+}
+
+.language {
+  display: flex;
+  border: 1px solid #dfe4e4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.language-option {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b6666;
+  cursor: pointer;
+}
+
+.language-option-active {
+  background-color: #2f7f79;
+  color: #ffffff;
+}
+
+
+.proof-card {
+  margin: 0 0 5% 2%;
+  padding: 1.1rem 1.25rem 1.5rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #dfe4e4;
+  border-radius: 12px;
+}
+
+.proof-card[hidden] {
+  display: none;
+}
+
+.proof-card-title {
+  margin: 0 0 1rem;
+  font-family: "Inter", Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1d2626;
+  text-align: left;
+}
+
+
+.proof-card .proof-controls,
+.proof-card .showTree.sequent-modes,
+.proof-card .sequent-outcome {
+  margin-left: 0;
+}
+
+
+.editor-box-error {
+  border: 2px solid #c0392b;
+  box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.12);
+}
+
+
+.editor-message {
+  min-height: 1.5rem;
+}
+
+.input-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: #9b2c22;
+  font-family: "Inter", Helvetica, sans-serif;
+  font-size: 15px;
+  text-align: left;
+}
+
+.input-error .button-icon {
+  margin-top: 2px;
+}
+
+.input-error p {
+  margin: 0;
+}
+
+
+.loop-mark {
+  background-color: rgba(47, 127, 121, 0.14);
+}
+
+.loop-mark-active {
+  background-color: rgba(47, 127, 121, 0.32);
+}

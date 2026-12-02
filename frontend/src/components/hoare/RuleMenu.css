@@ -1,0 +1,17 @@
+.hoare-menu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+  font-size: 14px;
+  color: #5b6666;
+}
+
+.hoare-menu-field .deduction-menu-input {
+  flex: none;
+  color: black;
+}
+
+.hoare-menu-buttons {
+  margin-top: 0.2rem;
+}

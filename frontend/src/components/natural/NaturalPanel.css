@@ -1,0 +1,45 @@
+.natural-note-later {
+  visibility: hidden;
+}
+
+.natural-outcome {
+  margin-left: 0;
+}
+
+.natural-notes {
+  margin: 0 0 1rem 2%;
+  font: 16px "Inter", Helvetica;
+  text-align: left;
+}
+
+.natural-notes p {
+  margin: 0;
+}
+
+.natural-notes .natural-note-title {
+  max-width: 16rem;
+  margin-top: 0.9rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid #edf0f0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5b6666;
+}
+
+.natural-note-formula {
+  font-family: "ProofMain", "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.natural-note-formula i {
+  font-family: "ProofItalic", "ProofMain", "Times New Roman", serif;
+  font-style: normal;
+}
+
+.pt-letters {
+  font-size: 0.7em;
+  margin-left: 0.1em;
+}

@@ -1,0 +1,9 @@
+/* the sentence shown when there is no proof */
+.sequent-outcome {
+  margin-left: 2%;
+}
+
+/* three modes and save*/
+.sequent-controls {
+  margin-bottom: 0;
+}
