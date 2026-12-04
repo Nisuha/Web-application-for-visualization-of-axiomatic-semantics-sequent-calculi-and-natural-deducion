@@ -7,15 +7,16 @@ import { makeHoarePlaygroundView } from "./hoareView.jsx";
 import { getTexts } from "../../translations";
 import { startTree, applyAt, removeRule, isSolved } from "../../logic/hoare/playground.js";
 import { ruledIds, nodesOf, nodeWithId } from "../../logic/deduction/proofTree.js";
-import { hasFalseImplication } from "../../logic/hoare/proofTree.js";
+import { hasFalseImplication, falseImplicationsOf } from "../../logic/hoare/proofTree.js";
 import Icon from "../Icon.jsx";
+import FalseImplications from "./FalseImplications.jsx";
 
 
-const HoarePlayground = ({ input, invariant, slovak, hidden, onTreeChange }) => {
+const HoarePlayground = ({ input, invariant, fillsLocked = false, slovak, hidden, onTreeChange }) => {
     const t = getTexts(slovak);
     const [trees, setTrees] = useState(() => [startTree(input)]);
     const [menu, setMenu] = useState(null);
-    const [fills, setFills] = useState(true);
+    const [fills, setFills] = useState(false);
     const [busy, setBusy] = useState(false);
     const [focus, setFocus] = useState(undefined);
 
@@ -115,12 +116,13 @@ const HoarePlayground = ({ input, invariant, slovak, hidden, onTreeChange }) => 
                     <button className="button-default proof-previous" onClick={previous}><Icon name="left" />{t.previous}</button>
                     <button className="button-default bsave proof-restart" onClick={startAgain}>{t.startAgain}</button>
                 </div>
-                <label className="playground-assisted">
-                    <input type="checkbox" checked={fills} onChange={() => { setFills(!fills); setMenu(null); }} />
-                    {t.hoareFillFormulas}
-                </label>
+                {!fillsLocked &&
+                    <label className="playground-assisted">
+                        <input type="checkbox" checked={fills} onChange={() => { setFills(!fills); setMenu(null); }} />
+                        {t.hoareFillFormulas}
+                    </label>}
                 <div className="proof-messages">
-                    {failed && <p className="wrong-input proof-message">{t.falseImplication}</p>}
+                    {failed && <p className="wrong-input proof-message">{t.falseImplication}<FalseImplications implications={falseImplicationsOf(tree)} slovak={slovak} /></p>}
                     {isSolved(tree) && <p className="wrong-input proof-message proof-solved">{t.proofDone}</p>}
                 </div>
             </div>

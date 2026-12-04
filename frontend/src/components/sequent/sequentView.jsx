@@ -30,8 +30,7 @@ export function makeSequentView({ onFormulaClick, onRemoveRule, checked, texts }
             <React.Fragment key={index}>
                 {index > 0 && <span className="pt-piece pt-punctuation">,</span>}
                 {clickable
-                    ? <span className="pt-sequent-formula pt-clickable" data-side={name} data-index={index} role="button" tabIndex={0}
-                        onClick={choose} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && choose(event)}><Pieces text={text} /></span>
+                    ? <span className="pt-sequent-formula pt-clickable" data-side={name} data-index={index} onClick={choose}><Pieces text={text} /></span>
                     : <span className="pt-sequent-formula" data-side={name} data-index={index}><Pieces text={text} /></span>}
             </React.Fragment>
         );

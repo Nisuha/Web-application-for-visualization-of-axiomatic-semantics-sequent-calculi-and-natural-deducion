@@ -17,8 +17,8 @@ import SequentPanel from "./components/sequent/SequentPanel.jsx";
 import NaturalPanel from "./components/natural/NaturalPanel.jsx";
 import { parseSequent, parseConsequence } from "./logic/deduction/parser.js";
 import { loopPlaces } from "./logic/hoare/parser.js";
+import { startTree } from "./logic/hoare/playground.js";
 import { tripleError } from "./logic/hoare/inputErrors.js";
-import { findProof } from "./logic/sequent/search.js";
 import { EXAMPLES as SEQUENT_EXAMPLES } from "./logic/sequent/examples.js";
 import { EXAMPLES as NATURAL_EXAMPLES } from "./logic/natural/examples.js";
 import { getTexts } from "./translations";
@@ -28,8 +28,7 @@ function App() {
   const editorRef = useRef(null);
   const [isWrongInput, setWrongInput] = useState(false)
   const [serverError, setServerError] = useState(false)
-  const [retrievedValue, setRetrievedValue] = useState(false);
-  const [whileCount, setWhileCount] = useState(0)
+  const [oneLoopFound, setOneLoopFound] = useState(false);
   const [help, setHelp] = useState(false);
   const closeHelp = useCallback(() => setHelp(false), []);
   const [proof, setProof] = useState(null)
@@ -39,7 +38,6 @@ function App() {
   const [invariantNumber, setInvariantNumber] = useState(0)
   const [invariantWaiting, setInvariantWaiting] = useState(false)
   const [loopsMarked, setLoopsMarked] = useState(false)
-  const [activeLoop, setActiveLoop] = useState(null)
   const decorations = useRef([])
   const [slovak, setSlovak] = useState(true)
   const t = getTexts(slovak);
@@ -50,7 +48,7 @@ function App() {
   const setEditorText = (text) => setEditorTexts((texts) => ({ ...texts, [calculus]: text }));
 
   const [sequentError, setSequentError] = useState(null)
-  const [sequentResult, setSequentResult] = useState(null)
+  const [sequentInput, setSequentInput] = useState(null)
   const [sequentNumber, setSequentNumber] = useState(0)
 
   const [naturalError, setNaturalError] = useState(null)
@@ -77,10 +75,10 @@ function App() {
       return;
     }
     const marks = calculus === HOARE && loopsMarked
-      ? loops.map((range, index) => ({ range, options: { className: index === activeLoop ? "loop-mark loop-mark-active" : "loop-mark" } }))
+      ? loops.map((range) => ({ range, options: { className: "loop-mark" } }))
       : [];
     decorations.current = editor.deltaDecorations(decorations.current, marks);
-  }, [calculus, loops, loopsMarked, activeLoop])
+  }, [calculus, loops, loopsMarked])
 
   useEffect(() => {
     if (proofNumber + sequentNumber + naturalNumber > 0 && targetDivRef.current) {
@@ -93,8 +91,7 @@ function App() {
   function visualizeSequent() {
     setSequentError(null)
     try {
-      const sequent = parseSequent(editorRef.current.getValue());
-      setSequentResult({ sequent, result: findProof(sequent) })
+      setSequentInput(parseSequent(editorRef.current.getValue()))
       setSequentNumber((number) => number + 1)
     } catch (error) {
       if (error.code === undefined) {
@@ -126,7 +123,7 @@ function App() {
       visualizeNatural()
       return
     }
-    setRetrievedValue(false)
+    setOneLoopFound(false)
     setLoopsMarked(false)
     setWrongInput(false)
     setServerError(false)
@@ -135,13 +132,13 @@ function App() {
     try {
       myParser.inputcheck()
       let whileCount = myParser.isWhileStatement()
-      setWhileCount(whileCount)
-      if (whileCount !== 0) {
-        setRetrievedValue(true)
+      if (whileCount > 1) {
+        showProof({ root: startTree(input).root, order: [], playgroundOnly: true });
+      } else if (whileCount !== 0) {
+        setOneLoopFound(true)
         setLoops(loopPlaces(input))
         setInvariantNumber((number) => number + 1)
         setInvariantWaiting(true)
-        setActiveLoop(null)
         setLoopsMarked(true)
       } else {
         showProof(await myParser.calculateProblem(input));
@@ -175,15 +172,10 @@ function App() {
     setLoopsMarked(false)
   }
 
-  const invariant = calculus === HOARE && retrievedValue !== false ? {
+  const invariant = calculus === HOARE && oneLoopFound ? {
     number: invariantNumber,
-    fields: whileCount > 1
-      ? Array.from({ length: whileCount }, (_, index) => t.invariantLoop(index + 1, loops[index] ? loops[index].startLineNumber : null))
-      : [null],
     waiting: invariantWaiting,
     onConfirm: calculateProblemWithInvariant,
-    onFocusLoop: setActiveLoop,
-    onBlurLoop: () => setActiveLoop(null),
   } : null;
 
 
@@ -201,7 +193,7 @@ function App() {
     || (calculus === NATURAL && naturalError !== null);
 
 
-  const hasResult = (calculus === HOARE && proof !== null) || (calculus === SEQUENT && sequentResult !== null)
+  const hasResult = (calculus === HOARE && proof !== null) || (calculus === SEQUENT && sequentInput !== null)
     || (calculus === NATURAL && naturalInput !== null);
 
   return (
@@ -217,7 +209,7 @@ function App() {
         {calculus === SEQUENT && <Examples key="sequent" id="sequent-example" examples={SEQUENT_EXAMPLES} slovak={slovak} setEditorText={setEditorText} />}
         {calculus === NATURAL && <Examples key="natural" id="natural-example" examples={NATURAL_EXAMPLES} slovak={slovak} setEditorText={setEditorText} />}
         <Button theme="default help" onClick={() => setHelp(true)}><Icon name="help" />{t.help}</Button>
-        {help && <HelpWindow slovak={slovak} calculus={calculus} onClose={closeHelp} />}
+        {help && <HelpWindow slovak={slovak} onClose={closeHelp} />}
         <DropDown handleclick={setEditorOptions} />
       </div>
 
@@ -249,7 +241,7 @@ function App() {
       <div ref={targetDivRef} id="target-div" className="proof-card" hidden={!hasResult}>
         <h2 className="proof-card-title">{t.proofTreeTitle}</h2>
         {proof !== null && <ProofPanel key={proofNumber} proof={proof} slovak={slovak} hidden={calculus !== HOARE} />}
-        {sequentResult !== null && <SequentPanel key={"sequent" + sequentNumber} sequent={sequentResult.sequent} result={sequentResult.result} slovak={slovak} hidden={calculus !== SEQUENT} />}
+        {sequentInput !== null && <SequentPanel key={"sequent" + sequentNumber} input={sequentInput} slovak={slovak} hidden={calculus !== SEQUENT} />}
         {naturalInput !== null && <NaturalPanel key={"natural" + naturalNumber} input={naturalInput} slovak={slovak} hidden={calculus !== NATURAL} />}
       </div>
 

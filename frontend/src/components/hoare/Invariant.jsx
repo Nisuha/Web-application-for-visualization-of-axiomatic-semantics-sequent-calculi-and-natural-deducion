@@ -4,7 +4,7 @@ import { conditionError } from '../../logic/hoare/inputErrors.js'
 import { getTexts } from "../../translations";
 
 
-const Invariant = ({ slovak, calculateProblem, label, onFocus, onBlur }) => {
+const Invariant = ({ slovak, calculateProblem }) => {
     const [inputValue, setInputValue] = useState('');
     const [error, setError] = useState(null);
     const t = getTexts(slovak);
@@ -22,9 +22,9 @@ const Invariant = ({ slovak, calculateProblem, label, onFocus, onBlur }) => {
     return (
         <div className="invariant-field">
             <label className="invariant-label-row">
-                <span className="invariant-label">{label || t.invariantField}</span>
+                <span className="invariant-label">{t.invariantField}</span>
                 <input className="invariant-input-block" type="text" value={inputValue} placeholder={t.invariantPlaceholder}
-                    onChange={(event) => setInputValue(event.target.value)} onFocus={onFocus} onBlur={onBlur}
+                    onChange={(event) => setInputValue(event.target.value)}
                     aria-invalid={error !== null} />
             </label>
             {error !== null && <p className="wrong-input invariant-error" role="alert">{t.hoareInputError(error)}</p>}

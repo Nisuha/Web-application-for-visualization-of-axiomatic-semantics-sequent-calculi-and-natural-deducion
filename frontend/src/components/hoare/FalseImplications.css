@@ -1,0 +1,106 @@
+.false-implications-open {
+  margin-left: 0.75rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: "Inter", Helvetica, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.false-implications-open:hover,
+.false-implications-open:focus-visible {
+  color: #b00000;
+}
+
+.false-implications-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 38, 38, 0.35);
+}
+
+.false-implications-window {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 92vw);
+  max-height: 80vh;
+  background: #ffffff;
+  border: 1px solid #dfe4e4;
+  border-radius: 12px;
+  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  font-family: "Inter", Helvetica, sans-serif;
+  color: #1d2626;
+  text-align: left;
+}
+
+.false-implications-head {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem 0.75rem 1.25rem;
+  border-bottom: 1px solid #edf0f0;
+}
+
+.false-implications-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.false-implications-close {
+  margin-left: auto;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #1d2626;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.false-implications-close:hover,
+.false-implications-close:focus-visible {
+  background: #f5f7f7;
+}
+
+.false-implications-list {
+  margin: 0;
+  padding: 0.75rem 1.25rem 1rem 2.75rem;
+  overflow-y: auto;
+}
+
+.false-implication-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #edf0f0;
+}
+
+.false-implication-item:last-child {
+  border-bottom: none;
+}
+
+.false-implication-formula {
+  font-family: "ProofMain", "Times New Roman", serif;
+  font-size: 20px;
+  color: red;
+}
+
+.false-implication-note {
+  margin: 0.4rem 0 0.2rem;
+  font-size: 15px;
+}
+
+.false-implication-values {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 15px;
+  font-weight: 600;
+}

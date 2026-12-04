@@ -38,19 +38,15 @@ function Block({ block, calculus, t }) {
     return <p className="help-paragraph">{rich(block.p)}</p>;
 }
 
-const HelpWindow = ({ slovak, calculus, onClose }) => {
+const HelpWindow = ({ slovak, onClose }) => {
     const t = getTexts(slovak);
     const topics = t.helpTopics;
-    const [chosen, setChosen] = useState(() => (topics.find((one) => one.calculus === calculus) || topics[0]).id);
-    const close = useRef(null);
+    const [chosen, setChosen] = useState(topics[0].id);
     const content = useRef(null);
 
     useEffect(() => {
         const onKey = (event) => event.key === "Escape" && onClose();
         document.addEventListener("keydown", onKey);
-        if (close.current) {
-            close.current.focus();
-        }
         return () => document.removeEventListener("keydown", onKey);
     }, [onClose]);
 
@@ -75,7 +71,7 @@ const HelpWindow = ({ slovak, calculus, onClose }) => {
             <div className="help-window" role="dialog" aria-modal="true" aria-labelledby="help-title">
                 <div className="help-head">
                     <h2 id="help-title" className="help-title">{t.helpTitle}</h2>
-                    <button ref={close} type="button" className="help-close" title={t.helpClose} aria-label={t.helpClose} onClick={onClose}>×</button>
+                    <button type="button" className="help-close" title={t.helpClose} aria-label={t.helpClose} onClick={onClose}>×</button>
                 </div>
                 <div className="help-body">
                     <nav className="help-nav">

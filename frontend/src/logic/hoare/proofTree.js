@@ -38,6 +38,23 @@ export function showsFalseImplication(proof, revealedIds) {
     return allNodes(proof).some((node) => revealed.has(node.id) && hasFalseImplication(node));
 }
 
+export function falseImplicationsOf(proof, revealedIds) {
+    let revealed = revealedIds === undefined ? null : new Set(revealedIds);
+    let found = [];
+    let collect = (node) => {
+        if (revealed === null || revealed.has(node.id)) {
+            [node.leftImplication, node.rightImplication]
+                .filter((implication) => implication !== null && !implication.holds)
+                .forEach(({ from, to, values }) => found.push({ from, to, values }));
+        }
+        node.premises.forEach(collect);
+    };
+    if (proof && proof.root) {
+        collect(proof.root);
+    }
+    return found;
+}
+
 export function correctChoice(node) {
     if (node.rule !== RULES.consequence) {
         return node.rule;

@@ -10,11 +10,17 @@ const Formula = ({ text }) => (
     </>
 );
 
-const Implication = ({ implication }) => (
-    <div className={"pt-formula pt-implication" + (implication.holds ? "" : " pt-false")}>
+export const ImplicationFormula = ({ implication }) => (
+    <>
         <Formula text={"( " + implication.from + " )"} />
         <span className="pt-piece pt-relation">⇒</span>
         <Formula text={"( " + implication.to + " )"} />
+    </>
+);
+
+const Implication = ({ implication }) => (
+    <div className={"pt-formula pt-implication" + (implication.holds ? "" : " pt-false")}>
+        <ImplicationFormula implication={implication} />
     </div>
 );
 
@@ -38,7 +44,7 @@ const RuleLabel = ({ node, children }) => {
     );
 };
 
-// What ProofTree draws for a node 
+
 export const hoareView = {
     conclusion: (node) => <Formula text={tripleText(node)} />,
     label: (node) => <RuleLabel node={node} />,
@@ -56,8 +62,7 @@ export function makeHoarePlaygroundView({ onTripleClick, onRemoveRule, texts }) 
             onTripleClick(node, event.currentTarget);
         };
         return (
-            <span className="pt-hoare-triple pt-clickable" role="button" tabIndex={0} onClick={choose}
-                onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && choose(event)}><Formula text={tripleText(node)} /></span>
+            <span className="pt-hoare-triple pt-clickable" onClick={choose}><Formula text={tripleText(node)} /></span>
         );
     };
     return {

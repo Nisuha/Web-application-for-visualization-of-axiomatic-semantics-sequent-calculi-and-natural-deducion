@@ -5,11 +5,8 @@ export function normalizeCondition(text) {
     return removeDoubleSpaces(printExpression(parseConditionText(text))).trim();
 }
 
-function isAllLetters(variable) {
-    if (typeof variable !== 'string') {
-        return false;
-    }
-    return !!variable.match(/^[a-zA-Z]+$/);
+function isVariable(part) {
+    return typeof part === 'string';
 }
 
 function needsParentheses(inserted, parentOperator, isRightSide) {
@@ -53,10 +50,10 @@ function substitute(assignment, postcondition) {
         exprR = substitute(assignment, postcondition.right);
     }
 
-    if (isAllLetters(postcondition.left)) {
+    if (isVariable(postcondition.left)) {
         postVar1 = postcondition.left;
     }
-    if (isAllLetters(postcondition.right)) {
+    if (isVariable(postcondition.right)) {
         postVar2 = postcondition.right;
     }
 

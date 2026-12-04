@@ -1,9 +1,9 @@
 import ProofBuilder from "./proof.js";
-import { TripleParser, parseConditionText } from "./parser.js";
+import { TripleParser, parseConditionText, countWhile } from "./parser.js";
 import { conditionError } from "./inputErrors.js";
 import { removeDoubleSpaces, printExpression } from "./printer.js";
 import { normalizeCondition, joinAndNot } from "./conditions.js";
-import { verify, sameMeaning, implicationForProver } from "./prover.js";
+import { verify, counterexample, implicationForProver } from "./prover.js";
 import { RULES, tripleText, correctChoice, hasFalseImplication } from "./proofTree.js";
 import { nodeWithId, nodesOf, withNode, isComplete } from "../deduction/proofTree.js";
 
@@ -107,7 +107,8 @@ function loopFormOf(node) {
 
 async function implication(from, to) {
     let answer = await verify(implicationForProver(removeDoubleSpaces("( " + from + " ) => ( " + to + " ) ")));
-    return { from: tidy(from), to: tidy(to), holds: answer === "unsat" };
+    let found = { from: tidy(from), to: tidy(to), holds: answer === "unsat" };
+    return found.holds ? found : { ...found, values: await counterexample(from, to) };
 }
 
 async function writtenConsequence(tree, node, choice, formulas) {
@@ -132,22 +133,20 @@ export async function applyAt(tree, nodeId, choice, { invariant = "", formulas =
         return await writtenConsequence(tree, node, choice, formulas);
     }
     let triple = tripleText(choice === RULES.loop ? loopFormOf(node) : node);
-    let stepInvariant = node.written && statementOf(node).type === "WhileStatement" ? node.precondition : invariant;
-    let { root: step, statement } = await new ProofBuilder(triple).calculateStep(triple, stepInvariant);
+    let statement = statementOf(node);
+    let stepInvariant = node.written && statement.type === "WhileStatement" ? node.precondition : invariant;
+    if (stepInvariant.trim() === "" && countWhile(statement) > 0) {
+        stepInvariant = statement.type === "WhileStatement" ? node.precondition : "true";
+    }
+    let { root: step, statement: statementName } = await new ProofBuilder(triple).calculateStep(triple, stepInvariant);
     let correct = correctChoice(step);
     if (choice !== correct) {
-        throw refusalOf(choice, correct, statement);
+        throw refusalOf(choice, correct, statementName);
     }
     let writtenIds = [];
     if (formulas !== null && choice === RULES.sequence) {
         let middle = writtenCondition(formulas, "middle");
         let [left, right] = step.premises;
-        if (statementOf(right).type !== "WhileStatement") {
-            let answer = await sameMeaning(middle, right.precondition);
-            if (!answer.same) {
-                throw { reason: "middleDiffers", values: answer.values };
-            }
-        }
         step = { ...step, premises: [{ ...left, postcondition: middle }, { ...right, precondition: middle }] };
         writtenIds = [1];
     }

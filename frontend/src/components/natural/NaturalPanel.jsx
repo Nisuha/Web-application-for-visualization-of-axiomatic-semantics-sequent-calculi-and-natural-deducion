@@ -31,9 +31,16 @@ const NaturalPanel = ({ input, slovak, hidden }) => {
         }
     }
 
-    const modeButton = (id, name, label) => (
-        <button id={id} className={"showTree-Buttons" + (mode === name ? " showTree-Buttons-clicked" : "")} onClick={() => changeMode(name)}>{label}</button>
-    );
+    const playgroundOnly = result.outcome === "notPropositional";
+
+    const modeButton = (id, name, label) => {
+        const locked = playgroundOnly && name !== PLAYGROUND;
+        return (
+            <button id={id} className={"showTree-Buttons" + (mode === name ? " showTree-Buttons-clicked" : "") + (locked ? " showTree-Buttons-disabled" : "")}
+                aria-disabled={locked ? "true" : undefined} title={locked ? t.naturalNotPropositional : undefined}
+                onClick={() => { if (!locked) { changeMode(name); } }}>{label}</button>
+        );
+    };
 
 
     const part = () => panel.current.querySelector(mode === PLAYGROUND ? ".natural-playground" : ".natural-show");

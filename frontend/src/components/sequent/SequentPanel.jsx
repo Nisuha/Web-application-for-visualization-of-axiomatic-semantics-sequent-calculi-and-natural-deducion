@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import "../proof/ProofPanel.css";
 import "../deduction/Deduction.css";
 import "./SequentPanel.css";
@@ -6,6 +6,7 @@ import ShowProof from "./ShowProof.jsx";
 import Playground from "../deduction/Playground.jsx";
 import SaveMenu from "../proof/SaveMenu.jsx";
 import { sequentCalculus } from "./sequentCalculus.js";
+import { findProof } from "../../logic/sequent/search.js";
 import { proofToLatex } from "../../logic/sequent/latex.js";
 import { getTexts } from "../../translations";
 
@@ -15,9 +16,10 @@ const WHOLE = "whole";
 const PLAYGROUND = "playground";
 
 
-const SequentPanel = ({ sequent, result, slovak, hidden }) => {
+const SequentPanel = ({ input, slovak, hidden }) => {
     const t = getTexts(slovak);
     const panel = useRef(null);
+    const result = useMemo(() => findProof(input), [input]);
     const [mode, setMode] = useState(STEPPING);
     const [playgroundOpened, setPlaygroundOpened] = useState(false);
     const playgroundTree = useRef(null);
@@ -54,7 +56,7 @@ const SequentPanel = ({ sequent, result, slovak, hidden }) => {
             </div>
             <ShowProof result={result} whole={mode === WHOLE} slovak={slovak} hidden={mode === PLAYGROUND} />
             {playgroundOpened &&
-                <Playground input={sequent} calculus={sequentCalculus} slovak={slovak} hidden={mode !== PLAYGROUND}
+                <Playground input={input} calculus={sequentCalculus} slovak={slovak} hidden={mode !== PLAYGROUND}
                     ownSave={false} onTreeChange={(tree) => { playgroundTree.current = tree; }} />}
         </div>
     );

@@ -17,6 +17,11 @@ const sk = {
         ? `Viazaná premenná ${renamed[0].from} bola premenovaná na ${renamed[0].to} (α-konverzia).`
         : `Viazané premenné boli premenované: ${renamed.map((one) => one.from + " na " + one.to).join(", ")} (α-konverzia).`),
     falseImplication: "Červená implikácia neplatí.",
+    falseImplicationsShow: "Ukázať protipríklad",
+    falseImplicationsTitle: "Protipríklady k nesprávnym implikáciám",
+    falseImplicationsClose: "Zavrieť",
+    counterexample: "Neplatí napríklad pre:",
+    counterexampleNoVariables: "Neplatí pre žiadne hodnoty premenných.",
 
     hoareInputError: (error) => ({
         empty: "Prázdny vstup.",
@@ -40,7 +45,6 @@ const sk = {
     invariantExplain: "Na dokončenie dôkazu treba invariant cyklu zvýrazneného v editore. Invariant platí pred cyklom aj po každom jeho prechode.",
     invariantField: "Invariant",
     invariantPlaceholder: "napríklad x <= 6",
-    invariantLoop: (number, line) => (line === null ? `Cyklus ${number}` : `Cyklus ${number} (riadok ${line})`),
     invariantConfirm: "Potvrdiť a dokázať",
 
     rulesHoare: "Pravidlá Hoareovej logiky",
@@ -50,9 +54,9 @@ const sk = {
         noConsequence: "Pravidlo následku tu netreba.",
         prover: "Server nie je dostupný.",
         missingFormula: "Napíš formulu.",
-        middleDiffers: "Nesprávna podmienka.",
     },
     hoareFillFormulas: "Formuly dopĺňa aplikácia",
+    hoareManyLoops: "Automatický dôkaz je iba pre program s najviac jedným cyklom.",
     hoareFormulaField: {
         middle: "Podmienka medzi príkazmi",
         precondition: "Nová prepodmienka",
@@ -142,7 +146,7 @@ const sk = {
                 {
                     list: [
                         "**Hlavička**: výber časti logiky, vpravo jazyk (SK / EN).",
-                        "**Nad editorom**: **Vizualizovať**, ponuka príkladov, **Nápoveda** a veľkosť písma editora.",
+                        "**Nad editorom**: Vizualizovať, ponuka príkladov, Nápoveda a veľkosť písma editora.",
                         "**Editor**: sem sa píše vstup. Chybný vstup dostane červený rámik a pod editorom krátku hlášku, napríklad `Chýba do.`",
                         "**Panel vedľa editora**: karta **Syntax** ukazuje, ako sa vstup zapisuje, karta **Pravidlá** všetky pravidlá. Pri cykle v axiomatickej sémantike pribudne karta **Invariant**.",
                     ]
@@ -150,7 +154,7 @@ const sk = {
                 { h: "Dôkazový strom" },
                 {
                     list: [
-                        "**Krok za krokom**: na začiatku je iba záver. **Ďalší** pridá jedno pravidlo, **Predošlý** ho vráti, **Začať odznova** vráti všetky.",
+                        "**Krok za krokom**: na začiatku je iba záver (koreň stromu). **Ďalší** pridá jedno pravidlo, **Predošlý** ho vráti, **Začať odznova** vráti všetky kroky.",
                         "**Celý dôkaz**: celý strom naraz.",
                         "**Vlastný dôkaz**: dôkaz staviate sami.",
                         "**Uložiť**: **Obrázok** (`proof.png`) alebo **LaTeX** (`proof.txt`, potrebuje balík `bussproofs`, v axiomatickej sémantike aj `xcolor`).",
@@ -177,18 +181,18 @@ const sk = {
         },
         {
             id: "hoare", calculus: "hoare", title: "Axiomatická sémantika", blocks: [
-                { p: "Dokazuje sa správnosť programu: ak pred ním platí **prepodmienka** a program skončí, potom platí **postpodmienka**. Zapisuje sa to Hoareovou trojicou `{ prepodmienka } program { postpodmienka }`." },
+                { p: "Dokazuje sa správnosť programu: ak pred vykonaním programu platí **prepodmienka**, potom po jeho vykonaní platí **postpodmienka**. Zapisuje sa to Hoareovou trojicou `{ prepodmienka } program { postpodmienka }`." },
                 { h: "Syntax" },
                 { syntax: true },
                 { h: "Pravidlá" },
                 { rules: true },
-                { p: "Pravidlá následku pridávajú implikácie. Overuje ich server (Z3); implikácia **červenou** neplatí a dôkaz potom nie je platný." },
+                { p: "Pravidlá následku pridávajú implikácie. Overuje ich server (Z3); implikácia **červenou** neplatí a dôkaz potom nie je platný. Odkaz **Ukázať protipríklad** otvorí okno so všetkými nesprávnymi implikáciami a s hodnotami premenných, pre ktoré neplatia." },
                 { h: "Ako používať", card: true },
                 {
                     steps: [
                         "Napíšte trojicu, napríklad `{x = 1} x := x + 1 {x = 2}`, alebo vyberte príklad.",
                         "Stlačte **Vizualizovať**.",
-                        "Ak program obsahuje `while`, otvorí sa karta **Invariant**. Napíšte invariant (platí pred cyklom aj po každom prechode) a stlačte **Potvrdiť a dokázať**.",
+                        "Ak program obsahuje jeden `while`, otvorí sa karta **Invariant**. Napíšte invariant a stlačte **Potvrdiť a dokázať**. Program s viacerými cyklami sa otvorí rovno vo **Vlastnom dôkaze**. Pri takom programe sú režimy **Krok za krokom** a **Celý dôkaz** nedostupné.",
                         "Strom si pozrite **krok za krokom** alebo **celý**, alebo ho postavte v režime **Vlastný dôkaz**.",
                     ]
                 },
@@ -196,8 +200,9 @@ const sk = {
                 {
                     list: [
                         "Kliknite na ktorúkoľvek otvorenú trojicu, v ľubovoľnom poradí.",
-                        "So zaškrtnutým **Formuly dopĺňa aplikácia** iba vyberáte pravidlá.",
-                        "Bez neho píšete formuly sami: pri **3 AS** podmienku medzi príkazmi (stačí rovnaký význam), pri pravidle následku novú prepodmienku alebo postpodmienku.",
+                        "Na začiatku nie je zaškrtnuté pole **Formuly dopĺňa aplikácia**. Keď ho zaškrtnete, iba vyberáte pravidlá.",
+                        "Bez neho píšete formuly sami: pri **3 AS** podmienku medzi príkazmi, pri pravidle následku novú prepodmienku a/alebo postpodmienku.",
+                        "Pri programe s viacerými cyklami píšete formuly vždy sami, aj invariant každého cyklu.",
                         "**1 AS** sa dá použiť, len keď je prepodmienka presne dosadením do postpodmienky; inak najprv použite pravidlo následku.",
                     ]
                 },
@@ -214,7 +219,7 @@ const sk = {
                 {
                     steps: [
                         "Napíšte sekvent, napríklad `p, p ⇒ q ⊢ q`, alebo vyberte príklad.",
-                        "Stlačte **Vizualizovať**. Aplikácia dôkaz nájde sama (najviac 25 pravidiel v jednej vetve); ak sa sekvent nedá dokázať alebo sa dôkaz nenájde, povie to.",
+                        "Stlačte **Vizualizovať**. Aplikácia dôkaz nájde sama (najviac 25 pravidiel v jednej vetve).",
                         "Strom si pozrite **krok za krokom** alebo **celý**, alebo ho postavte v režime **Vlastný dôkaz**.",
                     ]
                 },
@@ -240,7 +245,7 @@ const sk = {
                 {
                     steps: [
                         "Napíšte formulu, napríklad `p ⇒ (q ⇒ p)`, alebo predpoklady a formulu: `p, p ⇒ q ⊢ q`.",
-                        "Stlačte **Vizualizovať**. Vo výrokovej logike aplikácia nájde dôkaz sama (najviac 25 pravidiel v jednej vetve); ak úsudok nie je dokázateľný alebo sa dôkaz nenájde, povie to. Vstup s kvantifikátormi alebo predikátmi sa otvorí rovno v režime **Vlastný dôkaz**.",
+                        "Stlačte **Vizualizovať**. Vo výrokovej logike aplikácia nájde dôkaz sama (najviac 25 pravidiel v jednej vetve). Vstup s kvantifikátormi alebo predikátmi sa otvorí rovno v režime **Vlastný dôkaz**. Pri takom vstupe sú režimy **Krok za krokom** a **Celý dôkaz** nedostupné.",
                         "Nad stromom je zoznam **Hypotézy**: každá hypotéza má písmeno, ktoré je aj pri pravidle, ktoré ju uzavrelo.",
                     ]
                 },
@@ -274,6 +279,8 @@ const sk = {
             title: "Výrazy", rows: [
                 { what: "operácie", code: "+  -  *" },
                 { what: "čísla", code: "ℤ = {…, -2, -1, 0, 1, 2, …}" },
+                { what: "unárne mínus pri čísle", code: "-5" },
+                { what: "unárne mínus pri premennej (zápis -x je neplatný)", code: "-1 * x" },
                 { what: "premenné", code: "x  sum  y1" },
             ]
         },
@@ -409,6 +416,11 @@ const en = {
         ? `The bound variable ${renamed[0].from} was renamed to ${renamed[0].to} (α-conversion).`
         : `The bound variables were renamed: ${renamed.map((one) => one.from + " to " + one.to).join(", ")} (α-conversion).`),
     falseImplication: "The red implication does not hold.",
+    falseImplicationsShow: "Show a counterexample",
+    falseImplicationsTitle: "Counterexamples to the wrong implications",
+    falseImplicationsClose: "Close",
+    counterexample: "It does not hold, for example, for:",
+    counterexampleNoVariables: "It holds for no values of the variables.",
     hoareInputError: (error) => ({
         empty: "Empty input.",
         missingPrecondition: "The precondition { } is missing.",
@@ -431,7 +443,6 @@ const en = {
     invariantExplain: "The proof needs the invariant of the loop marked in the editor. An invariant holds before the loop and after each of its runs.",
     invariantField: "Invariant",
     invariantPlaceholder: "for example x <= 6",
-    invariantLoop: (number, line) => (line === null ? `Loop ${number}` : `Loop ${number} (line ${line})`),
     invariantConfirm: "Confirm and prove",
 
     rulesHoare: "Rules of Hoare logic",
@@ -441,9 +452,9 @@ const en = {
         noConsequence: "No consequence rule is needed here.",
         prover: "The server is not available.",
         missingFormula: "Write a formula.",
-        middleDiffers: "Wrong condition.",
     },
     hoareFillFormulas: "The application fills in the formulas",
+    hoareManyLoops: "The automatic proof is only for a program with at most one loop.",
     hoareFormulaField: {
         middle: "Condition between the statements",
         precondition: "New precondition",
@@ -534,7 +545,7 @@ const en = {
                 {
                     list: [
                         "**Header**: the part of logic, at the right the language (SK / EN).",
-                        "**Above the editor**: **Visualize**, the examples, **Help** and the font size of the editor.",
+                        "**Above the editor**: Visualize, the list of examples, Help and the font size of the editor.",
                         "**Editor**: the input is written here. A wrong input gets a red frame and a short sentence under the editor, for example `do is missing.`",
                         "**Panel beside the editor**: the tab **Syntax** shows how the input is written, the tab **Rules** all the rules. With a loop in axiomatic semantics the tab **Invariant** is added.",
                     ]
@@ -542,7 +553,7 @@ const en = {
                 { h: "The proof tree" },
                 {
                     list: [
-                        "**Step by step**: at first only the conclusion. **Next** adds one rule, **Previous** takes it back, **Start again** takes all back.",
+                        "**Step by step**: at first there is only the conclusion (the root of the tree). **Next** adds one rule, **Previous** takes it back, **Start again** takes back all the steps.",
                         "**Whole proof**: the whole tree at once.",
                         "**Your proof**: you build the proof yourself.",
                         "**Save**: **Picture** (`proof.png`) or **LaTeX** (`proof.txt`, needs the package `bussproofs`, in axiomatic semantics also `xcolor`).",
@@ -569,18 +580,18 @@ const en = {
         },
         {
             id: "hoare", calculus: "hoare", title: "Axiomatic semantics", blocks: [
-                { p: "The correctness of a program is proved: if the **precondition** holds before it and the program ends, then the **postcondition** holds. It is written as a Hoare triple `{ precondition } program { postcondition }`." },
+                { p: "The correctness of a program is proved: if the **precondition** holds before the program runs, then the **postcondition** holds after it has run. It is written as a Hoare triple `{ precondition } program { postcondition }`." },
                 { h: "Syntax" },
                 { syntax: true },
                 { h: "Rules" },
                 { rules: true },
-                { p: "The consequence rules add implications. The server (Z3) checks them; an implication in **red** does not hold and the proof is then not valid." },
+                { p: "The consequence rules add implications. The server (Z3) checks them; an implication in **red** does not hold and the proof is then not valid. **Show a counterexample** opens a window with all the wrong implications and the values of the variables for which they do not hold." },
                 { h: "How to use", card: true },
                 {
                     steps: [
                         "Type a triple, for example `{x = 1} x := x + 1 {x = 2}`, or choose an example.",
                         "Press **Visualize**.",
-                        "If the program has a `while`, the tab **Invariant** opens. Type the invariant (it holds before the loop and after each run) and press **Confirm and prove**.",
+                        "If the program has one `while`, the tab **Invariant** opens. Type the invariant and press **Confirm and prove**. A program with more loops opens straight in **Your proof**. For such a program the modes **Step by step** and **Whole proof** are not available.",
                         "Go through the tree **step by step** or see it **whole**, or build it in **Your proof**.",
                     ]
                 },
@@ -588,8 +599,9 @@ const en = {
                 {
                     list: [
                         "Click any open triple, in any order.",
-                        "With **The application fills in the formulas** checked you only choose rules.",
-                        "Without it you write the formulas: at **3 AS** the condition between the statements (the same meaning is enough), at a consequence rule the new precondition or postcondition.",
+                        "At the start the check box **The application fills in the formulas** is not checked. When you check it, you only choose rules.",
+                        "Without it you write the formulas: at **3 AS** the condition between the statements, at a consequence rule the new precondition and/or postcondition.",
+                        "In a program with more loops you always write the formulas yourself, the invariant of every loop too.",
                         "**1 AS** can be used only when the precondition is exactly the substitution into the postcondition; otherwise use a consequence rule first.",
                     ]
                 },
@@ -606,7 +618,7 @@ const en = {
                 {
                     steps: [
                         "Type a sequent, for example `p, p ⇒ q ⊢ q`, or choose an example.",
-                        "Press **Visualize**. The application finds the proof itself (at most 25 rules in one branch); if the sequent cannot be proved or no proof is found, it says so.",
+                        "Press **Visualize**. The application finds the proof itself (at most 25 rules in one branch).",
                         "Go through the tree **step by step** or see it **whole**, or build it in **Your proof**.",
                     ]
                 },
@@ -632,7 +644,7 @@ const en = {
                 {
                     steps: [
                         "Type a formula, for example `p ⇒ (q ⇒ p)`, or premises and a formula: `p, p ⇒ q ⊢ q`.",
-                        "Press **Visualize**. In propositional logic the application finds the proof itself (at most 25 rules in one branch); if the inference cannot be proved or no proof is found, it says so. An input with quantifiers or predicates opens directly in **Your proof**.",
+                        "Press **Visualize**. In propositional logic the application finds the proof itself (at most 25 rules in one branch). An input with quantifiers or predicates opens directly in **Your proof**. For such an input the modes **Step by step** and **Whole proof** are not available.",
                         "Above the tree is the list **Hypotheses**: every hypothesis has a letter, which is also at the rule that discharged it.",
                     ]
                 },
@@ -666,6 +678,8 @@ const en = {
             title: "Expressions", rows: [
                 { what: "operations", code: "+  -  *" },
                 { what: "numbers", code: "ℤ = {…, -2, -1, 0, 1, 2, …}" },
+                { what: "unary minus with a number", code: "-5" },
+                { what: "unary minus with a variable (-x is not accepted)", code: "-1 * x" },
                 { what: "variables", code: "x  sum  y1" },
             ]
         },

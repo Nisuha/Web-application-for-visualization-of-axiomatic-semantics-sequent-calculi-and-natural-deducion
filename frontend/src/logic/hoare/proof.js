@@ -1,7 +1,7 @@
 import { TripleParser, countWhile } from "./parser.js";
 import { removeDoubleSpaces, printExpression, printStatement } from "./printer.js";
 import { weakestPrecondition, joinAnd, joinAndNot, normalizeCondition } from "./conditions.js";
-import { implicationForProver, verify } from "./prover.js";
+import { implicationForProver, verify, counterexample } from "./prover.js";
 import { RULES } from "./proofTree.js";
 
 const tidy = (text) => removeDoubleSpaces(text).trim();
@@ -134,7 +134,8 @@ export default class ProofBuilder {
     async makeImplication(from, to, parentheses) {
         let text = parentheses ? "( " + from + " ) => ( " + to + " ) " : from + " => " + to
         let answer = await verify(implicationForProver(removeDoubleSpaces(text)));
-        return { from: tidy(from), to: tidy(to), holds: answer === "unsat" };
+        let implication = { from: tidy(from), to: tidy(to), holds: answer === "unsat" };
+        return implication.holds ? implication : { ...implication, values: await counterexample(from, to) };
     }
 
     weakestPrecondition(statement) {

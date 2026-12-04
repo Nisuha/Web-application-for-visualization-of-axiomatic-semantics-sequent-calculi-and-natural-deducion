@@ -30,3 +30,7 @@ export async function sameMeaning(first, second) {
     const answer = await ask("/equivalent", conditionToProverSyntax(first) + " <=> " + conditionToProverSyntax(second))
     return answer.result === "unsat" ? { same: true } : { same: false, values: answer.values || {} }
 }
+
+export async function counterexample(from, to) {
+    return (await sameMeaning("( " + from + " ) and ( " + to + " )", from)).values || {}
+}

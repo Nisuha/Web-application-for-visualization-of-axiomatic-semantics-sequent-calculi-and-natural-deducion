@@ -217,6 +217,13 @@
   color: #1d2626;
 }
 
+.showTree-Buttons-disabled,
+.showTree-Buttons-disabled:hover {
+  background: repeating-linear-gradient(-45deg, #eef1f1 0 6px, #e1e6e6 6px 12px);
+  color: #8f9a9a;
+  cursor: default;
+}
+
 .showTree-Buttons-clicked,
 .showTree-Buttons-clicked:hover {
   background: #2f7f79;
@@ -399,8 +406,4 @@ select:hover {
 
 .loop-mark {
   background-color: rgba(47, 127, 121, 0.14);
-}
-
-.loop-mark-active {
-  background-color: rgba(47, 127, 121, 0.32);
 }

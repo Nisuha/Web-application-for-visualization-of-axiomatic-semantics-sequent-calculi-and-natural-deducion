@@ -26,8 +26,7 @@ export function makeNaturalView({ onFormulaClick, onRemoveRule, texts } = {}) {
                 onFormulaClick(node, null, event.currentTarget);
             };
             return (
-                <span className="pt-natural-formula pt-clickable" data-text={node.text} role="button" tabIndex={0}
-                    onClick={choose} onKeyDown={(event) => (event.key === "Enter" || event.key === " ") && choose(event)}><Pieces text={node.text} /></span>
+                <span className="pt-natural-formula pt-clickable" data-text={node.text} onClick={choose}><Pieces text={node.text} /></span>
             );
         }
         return <span className="pt-natural-formula" data-text={node.text}><Pieces text={node.text} /></span>;

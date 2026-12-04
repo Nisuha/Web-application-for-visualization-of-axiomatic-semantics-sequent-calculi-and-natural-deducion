@@ -191,10 +191,7 @@ const RulesPanel = ({ calculus, slovak, invariant = null }) => {
                 <div id="panel-tab-invariant-panel" role="tabpanel" className="panel-tabpanel invariant-panel" hidden={shown !== "invariant"}>
                     <h2 className="rules-panel-title">{t.invariantMissing}</h2>
                     <p className="invariant-explain">{t.invariantExplain}</p>
-                    {invariant.fields.map((label, index) => (
-                        <Invariant key={invariant.number + "-" + index} slovak={slovak} calculateProblem={invariant.onConfirm}
-                            label={label} onFocus={() => invariant.onFocusLoop(index)} onBlur={invariant.onBlurLoop} />
-                    ))}
+                    <Invariant key={invariant.number} slovak={slovak} calculateProblem={invariant.onConfirm} />
                 </div>}
         </aside>
     );

@@ -26,7 +26,7 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "test": "react-scripts test",
-    "test:logic": "react-scripts test --watchAll=false tests/hoare/prover tests/hoare/grammar tests/hoare/rules tests/hoare/examples tests/hoare/latex tests/hoare/words tests/hoare/loops tests/hoare/playground tests/hoare/inputErrors tests/deduction/grammar tests/sequent/grammar tests/sequent/rules tests/sequent/search tests/sequent/playgroundTree tests/sequent/latex tests/natural/rules tests/natural/playgroundTree tests/natural/search tests/natural/latex",
+    "test:logic": "react-scripts test --watchAll=false tests/hoare/prover tests/hoare/grammar tests/hoare/rules tests/hoare/examples tests/hoare/latex tests/hoare/words tests/hoare/loops tests/hoare/playground tests/hoare/falseImplications tests/hoare/inputErrors tests/deduction/grammar tests/sequent/grammar tests/sequent/rules tests/sequent/search tests/sequent/playgroundTree tests/sequent/latex tests/natural/rules tests/natural/playgroundTree tests/natural/search tests/natural/latex",
     "test:screens": "react-scripts test --watchAll=false tests/natural/NaturalScreen tests/natural/NaturalShow tests/natural/Export tests/deduction/SharedScreen tests/screens tests/HelpWindow tests/calculi tests/hoare/Invariant tests/shared/ProofTree tests/hoare/ProofPanel tests/hoare/HoarePlayground tests/sequent/SequentPanel tests/sequent/PlaygroundScreen tests/sequent/Export tests/shared/exportImage tests/shared/Zoom",
     "eject": "react-scripts eject"
   },
