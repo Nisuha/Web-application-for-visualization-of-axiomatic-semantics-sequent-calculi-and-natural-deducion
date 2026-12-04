@@ -29,7 +29,7 @@ const Question = ({ asking, busy, onAnswer, onBack, t }) => {
     };
     return (
         <form className="deduction-menu-question hoare-menu-question" onSubmit={submit}>
-            <p className="deduction-menu-title">{labelOf(asking.choice)}</p>
+            <p className="deduction-menu-title hoare-menu-rule-title">{labelOf(asking.choice)}</p>
             {asking.fields.map((field, index) => (
                 <label key={field} className="hoare-menu-field">
                     <span className="hoare-menu-field-name">{t.hoareFormulaField[field]}</span>

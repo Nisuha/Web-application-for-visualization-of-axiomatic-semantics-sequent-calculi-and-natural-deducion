@@ -12,6 +12,12 @@
   color: black;
 }
 
+.hoare-menu-rule-title {
+  font-family: "ProofMain", "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: normal;
+}
+
 .hoare-menu-buttons {
   margin-top: 0.2rem;
 }
